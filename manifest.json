@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "id": "digitalpals.fusebox",
+  "name": "Fusebox",
+  "version": "1.0.0",
+  "author": "DigitalPals",
+  "license": "MIT",
+  "description": "Watch a Fusebox server from the menu bar: faults, live load, every account's quota and breaker, connected clients and the latest requests.",
+  "kinds": [
+    "bar-widget"
+  ],
+  "activation": "on-demand",
+  "entryPoints": {
+    "barWidget": "Widget.qml"
+  },
+  "barWidget": {
+    "displayName": "Fusebox",
+    "description": "A live Fusebox server figure in the menu bar, with a dashboard of faults, load, accounts, clients and requests.",
+    "category": "AI",
+    "defaultSection": "right",
+    "allowMultiple": false,
+    "defaults": {
+      "url": "",
+      "metric": "sessions",
+      "quotaDisplay": "used",
+      "hideEmails": true,
+      "notify": false
+    },
+    "schema": [
+      {
+        "key": "url",
+        "type": "string",
+        "label": "Server URL",
+        "defaultValue": "",
+        "description": "The address of Fusebox's dashboard, such as https://fusebox.example.ts.net. The management key is entered in the widget's dashboard, never here."
+      },
+      {
+        "key": "metric",
+        "type": "enum",
+        "label": "Menu bar figure",
+        "defaultValue": "sessions",
+        "options": [
+          {
+            "value": "sessions",
+            "label": "Recent sessions"
+          },
+          {
+            "value": "serving",
+            "label": "Requests in progress"
+          },
+          {
+            "value": "rpm",
+            "label": "Requests per minute"
+          },
+          {
+            "value": "faults",
+            "label": "Faults"
+          },
+          {
+            "value": "clients",
+            "label": "Connected clients"
+          }
+        ]
+      },
+      {
+        "key": "quotaDisplay",
+        "type": "enum",
+        "label": "Quota meters",
+        "defaultValue": "used",
+        "options": [
+          {
+            "value": "used",
+            "label": "Used"
+          },
+          {
+            "value": "remaining",
+            "label": "Remaining"
+          }
+        ],
+        "description": "Show each window's share used, or what is left. Amber and red still mean nearly used up."
+      },
+      {
+        "key": "hideEmails",
+        "type": "boolean",
+        "label": "Hide account emails",
+        "defaultValue": true,
+        "description": "Accounts read as their provider and number, and client names and addresses are hidden, for sharing your screen."
+      },
+      {
+        "key": "notify",
+        "type": "boolean",
+        "label": "Notify about faults",
+        "defaultValue": false,
+        "description": "A desktop notification when an account trips, except for rate limits."
+      }
+    ]
+  }
+}
