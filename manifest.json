@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "digitalpals.fusebox",
   "name": "Fusebox",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "DigitalPals",
   "license": "MIT",
   "description": "Watch a Fusebox server from the menu bar: faults, live load, every account's quota and breaker, connected clients and the latest requests.",

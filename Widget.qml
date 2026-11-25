@@ -31,8 +31,8 @@ Ui.Panel {
     }
 
     onSettingsChanged: Fusebox.settings = settings || ({})
-    Component.onCompleted: Fusebox.register(settings, changes => root.save(changes))
-    Component.onDestruction: Fusebox.unregister()
+    Component.onCompleted: Fusebox.register(root, settings, changes => root.save(changes))
+    Component.onDestruction: Fusebox.unregister(root)
 
     Binding {
         target: Theme

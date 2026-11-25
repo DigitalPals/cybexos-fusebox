@@ -559,3 +559,14 @@ test("a rejected key, a lockout and a restart each read as what they are", () =>
     assert.match(popover, /The widget won't try this key again/);
     assert.match(popover, /Fusebox\.lockedUntil - Fusebox\.now/);
 });
+
+test("saving goes through a widget that still exists after another output goes away", () => {
+    // The shared state keeps one save path per output's widget, not the last
+    // one registered: unplugging a monitor must not strand the others.
+    const qml = fs.readFileSync(path.join(ROOT, "Fusebox.qml"), "utf8");
+    assert.match(qml, /function register\(owner, widgetSettings, save\)/);
+    assert.match(qml, /function unregister\(owner\)[\s\S]*?saver = savers\.length \? savers\[savers\.length - 1\]\.save : null;/);
+    const widget = fs.readFileSync(path.join(ROOT, "Widget.qml"), "utf8");
+    assert.match(widget, /Fusebox\.register\(root, settings,/);
+    assert.match(widget, /Fusebox\.unregister\(root\)/);
+});
